@@ -1,0 +1,15 @@
+# Instructor-provided data and generated outputs
+*.mat
+*.npy
+*.npz
+*.pt
+*.pth
+*.pkl
+*.joblib
+outputs/
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+venv/
+.env
+.DS_Store
