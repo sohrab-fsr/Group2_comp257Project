@@ -47,10 +47,11 @@ X_tr, X_tmp, y_tr, y_tmp = train_test_split(X, y, test_size=0.30,
 X_va, X_te, y_va, y_te = train_test_split(X_tmp, y_tmp, test_size=0.50,
                                           random_state=SEED, stratify=y_tmp)
 scaler = MinMaxScaler().fit(X_tr)
-pca = PCA(n_components=50, svd_solver="randomized", random_state=SEED)
-Z_tr = pca.fit_transform(scaler.transform(X_tr))
-Z_va = pca.transform(scaler.transform(X_va))
-Z_te = pca.transform(scaler.transform(X_te))
+# Same recipe as Task 2: fit 100 components, keep the first 50 (identical features for every task)
+pca = PCA(n_components=100, svd_solver="randomized", random_state=SEED)
+Z_tr = pca.fit_transform(scaler.transform(X_tr))[:, :50]
+Z_va = pca.transform(scaler.transform(X_va))[:, :50]
+Z_te = pca.transform(scaler.transform(X_te))[:, :50]
 y_tr, y_va, y_te = y_tr.values, y_va.values, y_te.values
 print("PCA-50 shapes:", Z_tr.shape, Z_va.shape, Z_te.shape)
 
